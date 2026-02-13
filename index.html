@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You Gorgeous :3</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Sour+Gummy:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="Last Night On Earth.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Floating Background -->
+<div class="floating-bg">
+    <span>🌼</span>
+    <span>🌺</span>
+    <span>🍓</span>
+    <span>💮</span>
+    <span>🏵️</span>
+    <span>🌸</span>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+    <h1 class="title">Hi Soliel, Can I be your Valentine? ₍^. .^₎⟆</h1>
+    <img class="gif" src="happy-cat.gif" alt="Valentine GIF">
+
+    <div class="button-container">
+        <button id="yesBtn" class="yes">YES</button>
+        <button id="noBtn" class="no">NO</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+    <div class="notebook">
+        <h2>To Soliel ₍^. .^₎⟆</h2>
+
+        <img src="Gerberas.jpeg" alt="Flowers">
+
+        <div class="paper">
+            <p>
+Hiii soliel or ella rather, happy valentines ❤ I just want to say that I love everything about you.
+I know that you're not into a relationship right now because you have a lot of responsibilities.
+My love for you is genuine and I'm not expecting anything in return.
+
+I just want to admire you, adore you, and support you in all the things you want to do.
+Thank you for being so kind and caring that's one of the reasons I fell for you.
+I also love of the recommendations you give me truly, I enjoyed all of them and I’m looking forward to the next ones.
+
+I remember when you went here in Pulilan. For jane of course, but I was happy when provide a time for us.
+that’s when I realized I fell in love with you. I didn't expect that I would fall in love again.
+Because I once closed my heart for love, but the moment it opened again, it was that time when you came here in pulilan.
+
+I don’t want to pressure you. So I want to supporting you quietly.
+Just pursue the things you want to do and I will be here cheering for you. I will be here to support you in all the things you want to do.
+The reason I picked 3 gerberas is not just only because of the drawing closer.
+
+It's also because of haruna, the way she admire akito reminds me of how I admire you. 
+For your favorite flower, I'm not sure if i'm right but my guess is Mexican flower (Ipheion uniflorum).
+But I know you love daisies, since you told me before in any case I still try to guess what is your favorite flower.
+
+Sorry if my flowers for you is sketch.
+It’s not much, but I hope you like it. That's all I want to say.
+
+Once Again, Happy Valentines Day Soliel/Ella ₍^. .^₎⟆
+
+P.S Gomenasai kung medyo weird ung english ko :3
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+
+let size = 18;
+let clickCount = 0;
+
+const gifs = [
+    "happy-cat.gif",
+    "cat.gif",
+    "cat-woof.gif",
+    "cat-meme-hehehe.gif",
+    "cat-cat-with-tongue.gif"
+];
+
+const texts = [
+    "Hi Soliel, Can I be your Valentine? ₍^. .^₎⟆",
+    "Ouch, Sige naa",
+    "Payag kana, Payag na nga me :3",
+    "Ahhhh ayaw mo talaga",
+    "Bala ka d matatapos to"
+];
+
+const yesTexts = ["YES","Sigee","Hmmm","Maybe?","Sigee na ngaa"];
+const noTexts = ["NO","Ayoko nga","Ayaw ko ngani","TALAGA","AYOKOO NGAAAAAA"];
+
+const gif = document.querySelector(".gif");
+const title = document.querySelector("#page1 .title");
+
+const music = document.getElementById("bgMusic");
+document.body.addEventListener("click", function(){
+    music.play();
+}, { once: true });
+
+noBtn.addEventListener("click", function(){
+    size += 10;
+    yesBtn.style.fontSize = size + "px";
+    clickCount++;
+
+    gif.src = gifs[Math.min(clickCount, gifs.length - 1)];
+    title.textContent = texts[Math.min(clickCount, texts.length - 1)];
+    yesBtn.textContent = yesTexts[Math.min(clickCount, yesTexts.length - 1)];
+    noBtn.textContent = noTexts[Math.min(clickCount, noTexts.length - 1)];
+});
+
+yesBtn.addEventListener("click", function(){
+    page1.classList.remove("active");
+    page2.classList.add("active");
+});
+</script>
+
+</body>
+</html>
